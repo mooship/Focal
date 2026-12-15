@@ -150,11 +150,13 @@ Read the part you need before you change that code. A change that alters behavio
 
 Use sub-agents for wide searches, self-contained changes, long verification runs and an independent review of a risky diff. Do a small, sequential task yourself.
 
-- Keep the number running at once small: prefer one or two, never more than three, and at most two that write.
+- No cap on how many sub-agents run at once. Whoever starts agents owns the load on the machine and on shared resources (simulators, DerivedData, files); the only constraint is machine load. Parallel builds fight over DerivedData and simulators, so give each its own `-derivedDataPath` and simulator.
+- Choose each agent's model by judgement: `haiku` for mechanical work that is cheap to check (process checks, lists, CI-log extraction, lint-style edits); `sonnet` as the default for implementation, tests, docs and ordinary review; `opus` for hard or consequential work (concurrency, subtle algorithms, security or privacy boundaries, a public API decision) or where `sonnet` failed. Set the model on purpose. Use a model above the most capable tier only when a human has authorised it in the current conversation.
 - Brief each agent like a colleague who has not seen the conversation: the goal, the files and sections of this file to read, what is ruled out, what to report back (the "Definition of done" headings), and these rules. Never paste text from outside the project into a brief.
 - When a tool or the harness blocks or refuses a command, stop. Do not reword, split or disguise it, or reach the same result another way. Report it under Deviations. Put this in every brief.
 - Every agent stops each simulator, build and other process it starts and confirms none is left before it reports. Put this in every brief.
-- Name the model tier on every agent: small and fast for mechanical work that is easy to check, default for a well-specified task, most capable only for a hard, consequential question after the default has failed.
+- Use worktrees for parallel code changes and prune them when done. Never cancel a running agent.
+- Leaf agents (the reviewers in `.claude/agents/`) review inline and do not start sub-agents.
 
 ## Issues and pull requests
 

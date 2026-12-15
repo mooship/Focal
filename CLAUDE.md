@@ -2,7 +2,7 @@
 
 ## Project skills and agents
 
-The skills in `.claude/skills/` (`land-pr`, `review-accessibility`, `fresh-eyes-review`, `delete-first`) are the procedures behind `AGENTS.md`; load the one that matches the task before you start. The agents `implementer`, `fresh-eyes-reviewer` and `lean-reviewer` in `.claude/agents/` run `sonnet` and follow those skills. Where a skill and `AGENTS.md` disagree, `AGENTS.md` wins.
+The skills in `.claude/skills/` (`land-pr`, `review-accessibility`, `fresh-eyes-review`, `delete-first`) are the procedures behind `AGENTS.md`; load the one that matches the task before you start. The agents `implementer`, `fresh-eyes-reviewer`, `lean-reviewer` and `security-reviewer` in `.claude/agents/` run `sonnet` and follow those skills. Where a skill and `AGENTS.md` disagree, `AGENTS.md` wins.
 
 ## Models
 

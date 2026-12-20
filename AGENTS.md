@@ -160,6 +160,8 @@ Use sub-agents for wide searches, self-contained changes, long verification runs
 
 ## Issues and pull requests
 
+Work off the latest `main`: run `git fetch origin` before you read, plan or branch, and create the branch or worktree from `origin/main`, never from a local `main` that may be stale. Fetch again before you push and before you merge, and bring the branch up to date with `origin/main` if it has moved.
+
 Changes reach `main` through a pull request with a Conventional Commit title (`<type>[scope][!]: <description>`), every required check green, and a squash merge. Never push to `main` or skip a hook. Issues and pull requests are public: plain project facts in a neutral voice, no personal details, no "Generated with" line or other assistant attribution (a `Co-Authored-By` commit trailer is allowed). Merge only when the maintainer has authorised it in the conversation, with the full head sha in `--match-head-commit`.
 
 ## Definition of done
